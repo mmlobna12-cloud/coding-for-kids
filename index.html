@@ -910,15 +910,26 @@
     }
   </script>
 
-  <!-- Registration CTA: every booking button opens the Google Form (not WhatsApp) -->
+  <!-- Registration CTA: booking buttons open the Google Form; course cards prefill the course -->
   <script>
     const REG_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScpogRBuhG1Fb_WPduqBi1GwDOitMs-XfeMNSkEBknOavp7wQ/viewform';
+    const REG_FORM_COURSE_ENTRY = 'entry.1378614143';
+    const REG_FORM_COURSES = {
+      scratch: 'Scratch (7–11 سنة، 1200 جنيه)',
+      python: 'Python Basics (10–15 سنة، 1600 جنيه)',
+      office: 'Computer Basics (7–14 سنة، 900 جنيه)'
+    };
     document.addEventListener('click', function (e) {
       const trigger = e.target.closest('[data-goto="book"], [data-goto-book], [data-book-course], [data-tab="book"]');
       if (!trigger) return;
       e.preventDefault();
       e.stopPropagation();
-      window.open(REG_FORM_URL, '_blank', 'noopener');
+      const courseId = trigger.getAttribute('data-book-course');
+      const courseLabel = courseId ? REG_FORM_COURSES[courseId] : null;
+      const url = courseLabel
+        ? REG_FORM_URL + '?usp=pp_url&' + REG_FORM_COURSE_ENTRY + '=' + encodeURIComponent(courseLabel)
+        : REG_FORM_URL;
+      window.open(url, '_blank', 'noopener');
     }, true);
   </script>
 </body>
