@@ -60,13 +60,15 @@
     .fade-in {
       animation: fadeIn 0.28s ease-out;
     }
+    .tab-view { display: none; }
+    .tab-view.active { display: block; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-[100dvh] flex flex-col">
 
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-brand-dark text-white shadow-md">
@@ -109,10 +111,10 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
     <!-- TAB 1: HOME -->
-    <section id="view-home" class="fade-in space-y-6">
+    <section id="view-home" class="tab-view active fade-in space-y-6">
       <div class="brand-hero text-white rounded-3xl p-6 md:p-10 shadow-xl overflow-hidden relative">
         <div class="grid md:grid-cols-12 gap-6 items-center relative z-10">
           <div class="md:col-span-7 space-y-4">
@@ -143,16 +145,16 @@
               <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFiAWADASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAYHBAUIAwIBCf/EAEYQAQAABQEDBA0KBQIHAAAAAAACAwQFBgcSExQBCCMzFSIkJjI0QkNSU1VyghEWISUxNkFUYpJEY3Oisic1RVFhZHGRwv/EABsBAQADAQEBAQAAAAAAAAAAAAACAwQFAQYH/8QAMREBAAEDAwMCAwcEAwAAAAAAAAIBAwQREjIFEyIUQgYhMxUjMUFRUmIkJWGBcXKh/9oADAMBAAIRAxEAPwCuQHaZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCHbWBjWkmX3u3y6uRSbuR/MZfN4x2nv2cyeWrl7yRTdu6+lS5dPJglwcn0Q+Cx3r0oy0olSO5ylK0DzD/ALZkQc3vLPzlK6tFHqprNHLcPNzyT2pQsiDm53j2pTOmx56q4aObYObhWecvjIg5uHrL5y/+nRPyHynqLhpFz7DzcKP25NYuRc3jdW6dMtlz5Z1X5HkujPkPkO/I0i/n5e7XWWa4TqCvl7ifB4bDXfzr7bT0+S0VXB56Dt1IOhbrujuV1AFiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4+arM79Z/uOrPwclc12LZz/4HWcX2Oblcl0eKpc9zy91GS/NbC6fknV3J107woeRrq2j1ktNJ2T7IU1VseHTpnp3hHzbu12uVXUb+fXTu191OooflVVloaIPpZm8vMbfHv5e4r6ftKmn9GJOleY5YLPj+pNwrJd17quPJ4osNGRRD9T8r5MTxvlq+Tk26ud2lPB/ziV5YsKzjKaTstesoqbdxHgU8HoxJxqfb8fu1VaaS9Vm4j4qHcwenEmkiXySpMEuD7IEtdsTRRfJW5hpjf6WXdrpy3exVGz0q8aWdLq6WXUQdXHsxwNRmWN2/KbVy2yv5Oj/6eFC2lspJdvt8mjkdXJghggRlLd/2e0c/c72HpbY58dFc72X3JbJjnV1Mf6cVUuQAtRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWlzZJn+pUn3InXv4ONObrUS6fU+i6T0nZf4Oblcl0eL6AZ0lR6z43dILrRZpj0vf1dD10n04Sk1tsfC930dTIq/U7uLwlsxQtVNx6xzpu/n2ei3n9OFOE4+6KOiosXp7xqPqBS5TX0fC2q3eLe8vRjSJMqnlbEiXu4IPsh8GFko1rqUfr8fr8QqkoTneQfLabZ8Tmp0Vzt7tRxUlvtm86TtnOrqYv01MuQA0IgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMu1XCotlwk19J1lNs7DpjBddrHV2/d5D3LVwOXIIZkc3d/BAuTBNH5dXb4K+9TPD8yz3oxlHyRrejDkuSLWjB/aDHi1xwf8xMRaDSHE/VzXvK0nwv8my7LKn10W5m684ZyfjN5XhFr/if5epYkGl+F+y3tBpvh/ss+5PXRecznB41yfZR1LFi5xNj9mTW1gwHE/Y8p7wYbi/semPuf2vPXRRqPnG2vzdnmtdeOcPUcJ3BZ9iYnkGJ437DpnnW4fjdXSbjsXTGtv8Aaj9ofxcrZHfLhfrrHX3Oo38yNrVg6u4L82Kvi6TxSd/Yr50LdYyj4tUJxlHdEASegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN9p7Jl1GYWyXM9fDtuuoIdj4PAgci6cxbGYW/+vC66gYsrlFz83lFiXu6Udmt/H18zYlq7m60Y3BV+L1LW85WqqOx9vkbzo1EPbNmMo7pJWceMo7pOxMayC15Db+Ltkz3/AEoG1c9c3KsrIMlnUnmNh0KpuQ2y2st6GyW2L8ji2Pg7eNVmYawW+03COgoKfithYeURTPm/W8P1m4i2HHlbF3XO3/6ltm3GXJdi2Yyl5OgMM1eo7zcIKCvo+C21pwROLqKKZ2Qpffh/ydiWKKZ2EouI9RDto3rcYy8TItxjxQbnBydvCvjc2umdeIe8SNzMvx+LRicQBoagAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG5weLvrt/8AXhdfyep/a47xKLvgt/8AXhdgU/b0kn4WPK5Rc/M9qM6l4jLyyycJ5+DwFFTdK8s4vccH8bqAU270ox2xU28iUI7YoDpPgcvFqTiKvx6d4f6E+BCUpSlukrlKUpbpPybDtyd36faRqczvR3sjcI6uy1Gxt+QuQe0rKPEpclHipvBNHZlvuEFfeqjb2NntFxyodiTu/Q7SB+hWspciVyU5bpINrbD3iVTl91PrLL28ErXLDZj8XQxeIA0NQAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJtU7hLrSz/Qjh23YWP11PcLJS1dPM9H/Fxol+FZ9eMY6Onmb+R6DPetylxZ8mzKfF1UKDj1yunsuU8JuuF8/J0zP2JMVMW46DHO8etWSfl6Z4zdZMs/lHYks9FcdHDmibq9lnrJTyj1azD84n2JPPSydODlybqhmntRiTdRswm/8AGD0snvpJLW19yqjp8f7CyKjuud/ZC5+e9XVVFXN4ifM25nlvBqt29sdrZZt7I7QBNaAAAAAAAAAAAAAAAAAAAAAAAQACxLbh9rqLfJn1Hl7LJjwm1p7JPo7fwxmStxlHT5qyFkRYHa/WTWJc8Jo6ekjny6j0jZJ5c+G8y1HdKNECCOEQfPgAAALIwS32+osm8n0/TvnUOho6eybyRTsnTeLvffWoUPe/+1d7X6PTHty6TujGn4K8tVrrLnN3dOyb3jtwtMnfz3til87DTY+j3+29crySou0rcbvYkIaeL5G3jYfpZTlr3P8AxHR70VHUVfi8vbKihrKfxinQcqli5t3Rj4vAfcFPM9W+I4dhNDtyjyiA9YKeoj6unQIW5T8YvIZdPa7hUeL05W22spOkqKcT9JejHdtrtYgApAAAAAAAAAAAAAAAAAACV137Qldd+0Ts8l1WqHYtVL7kLI/Fj2qLuCR7kLI/FoftOJ9GP/D0Ytzh27fO9yJkPKti2KSd7kQlkfTkqKyWuZdrrwm89JK5WAy/zjX4F95Z3xLH+zkV0pF8f0bo+LkWZTux1lqhE3T+X5usRvJcdqLJsLb5PpQ/VCH6vkkqbYrerdExbWLKcI6Soilixusu0reU/UJNT4DL/iKxs9Pvu/B/5iSL7OR7SPit6V0HFljxuzjrKrXWK009mlcPTsLPYe9+c3e9+n5GozWHbx+qe1h4uxnWI2sGcIx0joh2m8mXOuse8l+Ak2a0NH8350zh0d00/wB1j9xLc4+785GlPF8502zbl0mUpR8vmjulkPjXwprV0dPV9fL29hCdLOtqfhTWrrKek8bmbCVvi6nQO39nxlPj/kgoaOD+HloLqbRy6ebSzKeX76d0lTTV0reSJiJ6py+5KUrTxOuWLMsGUoNFgVr7IXDeVEvoIFlSqejkyujp0V0vk7FvnTEouFZT0NJv5/Vox4odAxbNjDjOX5vWCXTo7qRL7321sl2o7ntzKRr89h28fjSlxb+pdueDOUPnHRVYCl+RAAAAAAAAAAAAAAAAAAD6gi2Jr5BOHiuXHJm+stKj2S5dMt1w4Snp2wwKo4jH4HhkWJy7pcOM3mwu8tr9Ov1yrvT4SxZeXyRuPOrpH5uUxKvLrxUSt3vPfb2DT+X5y4MPJcXp7ZauLkVCGkuT5zIsdYjblO7LxoxtPJ3fAkWe3C6UO54Dq0MxKdw+QUv61vToN7yfLMlvY8W/oMLmVgytRlpLVpsMqKiotW8q+sanVCL6vkpbu/p9CWgmqFR0smR6BPxi6vWP6fpsoSlrLRtdNZn1J7jbX29UdmlbyolopppWS+LnUje5rZ5l2t8G46+ApXxUYGVel0uMrPzlSjJx+/Ud52+Hl+A/cyh28fqWDg9nrLTv+L+BnZb936pLWW3ybYXL0+myle5aIXppF9dpjmv3fnoTp5F3wJtnH3fnEeLj9Jnu6TP/AGjelkXddU99U+qpmDpfF9azmdqn1VMj7We3c/ssmXppM+qo5b51Nh+qpLy0si7kqpb11Ni+qpKXtboz3dF/0+dMp0vsfOlt3ldvmXa1cJTqnpKqsoZvc8xuZWYXiDziNK+O1y8H4gxY4fp78a/ol+GWOos2+3/lsnOIe9+e1+D36su1XOl1fwNlmcPe/VJe19BCdmXS5djjp+apQFL8vABEAAAAAAAAAAAAAAAAABOdL67rqT9idRzP5ikaSqmUk3eU73m3S4Tv4yaspPa+w6d8SRw8WMJR1lRcM2qp4eTpKiWjWcXC3zbJHTyKjpFdR1FR6x8PKz3IZvxTLIsyhGGkavqVMmSpu8TW351syt3V0/ooQIUrtcLD6lkYkt1qWmqfzc+l+Yo0MvdwmXO4cXP+BhhWu5PO6rlZkds5eL1pKiopJu/p/I8BJpWcXSCV1aKBSu1Ti5+Ri8JVol1JnVZve6JfuPi8ZlMuFvjpODRQT3ya69bzJW5QlPWNWXaq6ZbrhBVyG5uuXVFwt8dJw/ho2I6slnPyLVuUIS0jVmWS5VFsq9/IZN7vlRedjftUJIUy70bPa3eP6NlZL1WWnb4SY+rxfLhc5W7q5jViGp6292+1urt/RtcUtcu53XhKhm5lY6e0zYOEauyXCZbLhBV/vT2nyqz10rutONIydnptnDv4srU5Upc1/GrWaXyZm9qqj9jeZ7UcPj8f6/AI8isdJK7nmIJld87LVf8AI8h7xjtdrIysfp3T+zCdJSq0wCt8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+5UmZ6v3wfAAkACIAAAAAAAAAAAAAAAAAAAAAAAAAAAC7ubJjtjv0q7dlqOVVcPsvnVLItNI8fuFsstn3Fy9Pd+VAzuaVF0t6p/TkK51Lw3ILJcK2519v2KSOfF27LpuvS3LfahYt/RzS+336yTr9kVRuKGBK71pXheQ2SpqMPuHT0+1+pOt6MZbUNHOouLRDT6z5TyXOkvcvp6fabHU3AcHxDGqruzbuvkHdju2mijF1WTB8fqND52SzKfu7tu3Uq6awS11Fz5vXAUnWRl6e2MSjmVuY8Xvnzf7Ndj5vA+uWRqnp7j+IYVRTJkz62nbPaMuTT5RUaFRzOMpuxvoHc3R3I6KTX/oLa7fV6X3yrq6OVPj7ZpNHdMrXe8fjyXJajcUMC4bfb8Xt2mt2+a3ikciJXeuxl4xSpRyDNp5lRcJ0unl+l/kVdLUUnX082D+1efNlstrq+y13qKfiqun2tiB6ay5Jid5x+fSVdr4K8ydrY7TZWd7y27TRQIC9EAAAAAAAAAAAAAAAAAAAAAAAAAAABefNKmd8Fz/AKCLay51kF5utbYa+ZK4SnnxbDa81y5Uduyut4uolSJe4iQTVCZTzs1ucyRM25e/iZoQ+8luS18V56axU+Y6NTsaoKzcVzM0sw6fpnabnd77cPl7SLtHNVkvF0tNXv7ZWTaWYz77mGSXyVu7ndKme8lZ5ftNV083C6cdmuRxwfxG0p3U2oqKjNbnxfronnhWXXTELhOq7T4cbVXi4VF2uE+vq+vnbSdu3t3FasR2BoBVSKTSqlnz5nRuP0ypNSL5SYf81pG64T+4vW98dpSu1YnOKxG8VFV85Zdw4q2tpgk6XXc3q4UlRM6TtlK1GZZBUY/2Fn3DuRppVdUU8rcS6ybuPQ8lHs+018l/aNZFj97wSpwu9VnC+EndJjtsxPTC52+2VfFcm7i+lyDBMmQdJ/ezpV8vEqVHSS7hU7v4tmN5XG/karG5v8nII8rqpllrJUHhbcH6Vra5WS312n8653ajpaW4ynMNivFws1w4u2Vm4mNtlWbZJkknh7tcJsch7Kz5bilUbAbEQBAAAAAAAAAAAAAAAAAAAAAAAAAAAfUqLY85/wDL5jiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z" alt="Coding For kids logo" class="w-36 h-36 mx-auto rounded-2xl shadow-lg object-cover border-2 border-white/30" />
               <div class="grid grid-cols-3 gap-2 text-center">
                 <div class="bg-white/10 rounded-2xl p-2.5">
-                  <div class="font-black text-xl text-brand-mint">3</div>
+                  <div class="font-black text-xl text-brand-mint" id="home-tracks">3</div>
                   <div class="text-[11px] text-white/80">مسارات عملية</div>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-2.5">
-                  <div class="font-black text-xl text-brand-pink" id="home-progress-pct">0%</div>
-                  <div class="text-[11px] text-white/80">تقدّم الطالب</div>
+                  <div class="font-black text-xl text-brand-pink" id="home-lessons-count">9</div>
+                  <div class="text-[11px] text-white/80">دروس تفاعلية</div>
                 </div>
                 <div class="bg-white/10 rounded-2xl p-2.5">
-                  <div class="font-black text-xl text-yellow-300" id="home-stars">0</div>
-                  <div class="text-[11px] text-white/80">نجوم مكتسبة</div>
+                  <div class="font-black text-xl text-yellow-300" id="home-quizzes-count">3</div>
+                  <div class="text-[11px] text-white/80">اختبارات نجوم</div>
                 </div>
               </div>
             </div>
@@ -174,7 +176,7 @@
     </section>
 
     <!-- TAB 2: INTERACTIVE LESSONS -->
-    <section id="view-lessons" class="hidden fade-in space-y-5">
+    <section id="view-lessons" class="tab-view fade-in space-y-5">
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-black text-brand-dark">فصل الطالب التفاعلي</h2>
@@ -216,7 +218,7 @@
     </section>
 
     <!-- TAB 3: QUIZ -->
-    <section id="view-quiz" class="hidden fade-in space-y-5">
+    <section id="view-quiz" class="tab-view fade-in space-y-5">
       <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-black text-brand-dark">اختبار النجوم السريع ⭐</h2>
@@ -229,7 +231,7 @@
     </section>
 
     <!-- TAB 4: BOOKING -->
-    <section id="view-book" class="hidden fade-in">
+    <section id="view-book" class="tab-view fade-in">
       <div class="grid md:grid-cols-12 gap-6 items-start">
         <div class="md:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-5">
           <div>
@@ -344,6 +346,9 @@
       <div dir="ltr" class="font-bold text-brand-mint">WhatsApp: 01021366094</div>
     </div>
   </footer>
+
+  <!-- Fills any leftover viewport height with the footer colour so the page never ends on a blank strip -->
+  <div class="flex-1 bg-brand-dark" aria-hidden="true"></div>
 
   <script>
     const COURSES = [
@@ -567,8 +572,9 @@
       const stars = totalStars();
 
       document.getElementById('stars-count').textContent = stars;
-      document.getElementById('home-stars').textContent = stars;
-      document.getElementById('home-progress-pct').textContent = pct + '%';
+      document.getElementById('home-tracks').textContent = COURSES.length;
+      document.getElementById('home-lessons-count').textContent = totalLessons;
+      document.getElementById('home-quizzes-count').textContent = COURSES.filter(c => Array.isArray(c.quiz) && c.quiz.length).length;
       document.getElementById('overall-progress-label').textContent = `${done} / ${totalLessons} دروس`;
       document.getElementById('overall-progress-bar').style.width = pct + '%';
 
@@ -581,7 +587,7 @@
       state.activeTab = tab;
       ['home', 'lessons', 'quiz', 'book'].forEach(id => {
         const el = document.getElementById('view-' + id);
-        if (el) el.classList.toggle('hidden', id !== tab);
+        if (el) el.classList.toggle('active', id === tab);
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tab;
