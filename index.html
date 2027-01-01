@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding For kids — المنصة التعليمية</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              slate: '#4b506e',
+              dark: '#383c56',
+              light: '#60668a',
+              pink: '#ff5fa2',
+              pinkHover: '#ff4290',
+              mint: '#b9f3e4',
+              mintDark: '#1f8a70',
+              cream: '#f7f8fc'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', Inter, sans-serif;
+      background-color: #f4f6fb;
+      color: #2b2f45;
+    }
+    .brand-hero {
+      background: linear-gradient(135deg, #3c405b 0%, #4e5375 55%, #61678f 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .tab-btn.active {
+      background-color: #ff5fa2;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(255, 95, 162, 0.35);
+    }
+    .course-pill.active {
+      background-color: #4b506e;
+      color: #ffffff;
+      border-color: #4b506e;
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-brand-dark text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <button id="nav-logo-btn" type="button" class="flex items-center gap-3 focus:outline-none">
+        <img src="data:image/jpeg;base64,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" alt="Coding For kids" class="w-11 h-11 rounded-xl object-cover border border-white/25" />
+        <div class="text-right leading-tight">
+          <div class="font-black text-lg tracking-tight">
+            <span class="text-brand-pink">Coding</span> <span class="text-white">For kids</span>
+          </div>
+          <div class="text-[11px] text-brand-mint font-semibold">أكاديمية البرمجة للأطفال</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-2 bg-white/10 p-1 rounded-2xl">
+        <button type="button" data-tab="home" class="tab-btn active px-4 py-2 rounded-xl text-sm font-bold transition">الرئيسية</button>
+        <button type="button" data-tab="lessons" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-white/90 hover:bg-white/10 transition">الدروس التفاعلية</button>
+        <button type="button" data-tab="quiz" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-white/90 hover:bg-white/10 transition">اختبار النجوم</button>
+        <button type="button" data-tab="book" class="tab-btn px-4 py-2 rounded-xl text-sm font-bold text-white/90 hover:bg-white/10 transition">احجز مكانك</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-full text-sm font-bold border border-white/15" title="مجموع النجوم">
+          <span class="text-yellow-300">★</span>
+          <span id="stars-count">0</span>
+        </div>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20" aria-label="القائمة">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 flex flex-wrap gap-2">
+      <button type="button" data-tab="home" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10">الرئيسية</button>
+      <button type="button" data-tab="lessons" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white/90">الدروس التفاعلية</button>
+      <button type="button" data-tab="quiz" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white/90">اختبار النجوم</button>
+      <button type="button" data-tab="book" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-white/90">احجز مكانك</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- TAB 1: HOME -->
+    <section id="view-home" class="fade-in space-y-6">
+      <div class="brand-hero text-white rounded-3xl p-6 md:p-10 shadow-xl overflow-hidden relative">
+        <div class="grid md:grid-cols-12 gap-6 items-center relative z-10">
+          <div class="md:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 bg-brand-mint text-brand-dark font-extrabold text-xs px-3.5 py-1.5 rounded-full">
+              🚀 قريباً جداً — باب الحجز مفتوح
+            </span>
+            <h1 class="text-3xl md:text-5xl font-black leading-tight">
+              ابنك مش بس هيلعب...<br />
+              <span class="text-brand-mint">ابنك هيصمم مستقبله!</span>
+            </h1>
+            <p class="text-white/85 text-sm md:text-base max-w-xl leading-relaxed">
+              في أكاديمية <strong class="text-white">Coding For kids</strong>، الأطفال بيتعلموا التفكير المنطقي والبرمجة خطوة بخطوة بطريقة ممتعة وتطبيقات عملية، من أول <strong class="text-brand-mint">Scratch</strong> لحد <strong class="text-brand-mint">Python</strong> وأساسيات الكمبيوتر والأوفيس.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button type="button" data-goto="lessons" class="bg-brand-pink hover:bg-brand-pinkHover text-white font-extrabold px-6 py-3 rounded-2xl shadow-lg transition flex items-center gap-2">
+                <i data-lucide="play-circle" class="w-5 h-5"></i>
+                جرّب الدروس التفاعلية
+              </button>
+              <button type="button" data-goto="book" class="bg-white text-brand-dark hover:bg-brand-mint font-extrabold px-6 py-3 rounded-2xl shadow transition flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>
+                بادر بالحجز الآن
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="glass-card rounded-3xl p-5 w-full max-w-sm text-center space-y-4">
+              <img src="data:image/jpeg;base64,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" alt="Coding For kids logo" class="w-36 h-36 mx-auto rounded-2xl shadow-lg object-cover border-2 border-white/30" />
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-white/10 rounded-2xl p-2.5">
+                  <div class="font-black text-xl text-brand-mint">3</div>
+                  <div class="text-[11px] text-white/80">مسارات عملية</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2.5">
+                  <div class="font-black text-xl text-brand-pink" id="home-progress-pct">0%</div>
+                  <div class="text-[11px] text-white/80">تقدّم الطالب</div>
+                </div>
+                <div class="bg-white/10 rounded-2xl p-2.5">
+                  <div class="font-black text-xl text-yellow-300" id="home-stars">0</div>
+                  <div class="text-[11px] text-white/80">نجوم مكتسبة</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses & Prices -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-2xl font-black text-brand-dark">الكورسات والأسعار</h2>
+            <p class="text-sm text-slate-600">اختار المسار المناسب لعمر ومستوى طفلك وابدأ فوراً</p>
+          </div>
+        </div>
+
+        <div id="courses-grid" class="grid md:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE LESSONS -->
+    <section id="view-lessons" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-brand-dark">فصل الطالب التفاعلي</h2>
+          <p class="text-sm text-slate-600">خلّص الدروس علشان تكسب نجوم وتوصل لشهادة الإتمام التجريبية</p>
+        </div>
+        <div class="w-full md:w-64">
+          <div class="flex justify-between text-xs font-bold mb-1.5 text-brand-slate">
+            <span>تقدّمك الكلي</span>
+            <span id="overall-progress-label">0 / 9 دروس</span>
+          </div>
+          <div class="h-3 bg-slate-200 rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="h-full bg-gradient-to-l from-brand-pink to-brand-mintDark rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Track Selector Pills -->
+      <div id="lesson-course-pills" class="flex flex-wrap gap-2"></div>
+
+      <!-- Lessons Content -->
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-3" id="lesson-list"></div>
+        <div class="lg:col-span-7">
+          <div id="lesson-detail" class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Certificate Banner when all 9 lessons finished -->
+      <div id="cert-banner" class="hidden bg-gradient-to-l from-brand-dark to-brand-slate text-white rounded-3xl p-6 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="text-4xl">🏆</div>
+          <div>
+            <h3 class="text-xl font-black text-brand-mint">مبروك! خلصت كل الدروس التجريبية</h3>
+            <p class="text-sm text-white/85">تقدر دلوقتي تحجز المستوى الكامل لأطفالك مع شهادة معتمدة من الأكاديمية.</p>
+          </div>
+        </div>
+        <button type="button" data-goto="book" class="bg-brand-pink hover:bg-brand-pinkHover text-white font-extrabold px-5 py-2.5 rounded-2xl whitespace-nowrap">احجز الكورس الكامل</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUIZ -->
+    <section id="view-quiz" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-black text-brand-dark">اختبار النجوم السريع ⭐</h2>
+          <p class="text-sm text-slate-600">اختبر معلوماتك في البرمجة والكمبيوتر واكسب نجوم إضافية</p>
+        </div>
+        <div id="quiz-course-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="quiz-card" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-200/80 max-w-3xl mx-auto space-y-5"></div>
+    </section>
+
+    <!-- TAB 4: BOOKING -->
+    <section id="view-book" class="hidden fade-in">
+      <div class="grid md:grid-cols-12 gap-6 items-start">
+        <div class="md:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 space-y-5">
+          <div>
+            <h2 class="text-2xl font-black text-brand-dark">احجز مكان طفلك دلوقتي</h2>
+            <p class="text-sm text-slate-600">املأ البيانات البسيطة دي وهنجهزلك رسالة واتساب جاهزة تبعتها مباشرة لإدارة الأكاديمية.</p>
+          </div>
+
+          <form id="booking-form" class="space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="child-name" class="block text-sm font-bold text-brand-dark mb-1">اسم الطفل</label>
+                <input id="child-name" type="text" required placeholder="مثال: أحمد" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink" />
+              </div>
+              <div>
+                <label for="child-age" class="block text-sm font-bold text-brand-dark mb-1">العمر (سنة)</label>
+                <input id="child-age" type="number" min="5" max="17" required placeholder="مثال: 9" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="book-course" class="block text-sm font-bold text-brand-dark mb-1">الكورس المطلوب</label>
+                <select id="book-course" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                  <option value="scratch">Scratch (سكراتش) — 1200 جنيه</option>
+                  <option value="python">Python Basics (أساسيات بايثون) — 1600 جنيه</option>
+                  <option value="office">Computer Basics (أساسيات الكمبيوتر) — 900 جنيه</option>
+                </select>
+              </div>
+              <div>
+                <label for="book-mode" class="block text-sm font-bold text-brand-dark mb-1">نظام الدراسة</label>
+                <select id="book-mode" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                  <option value="أونلاين">أونلاين</option>
+                  <option value="حضوري">حضوري في المقر</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="parent-note" class="block text-sm font-bold text-brand-dark mb-1">ملاحظات أو مواعيد مفضلة (اختياري)</label>
+              <textarea id="parent-note" rows="2" placeholder="مثال: نفضل أيام الجمعة والسبت مساءً" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow transition flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                جهّز رسالة الواتساب
+              </button>
+              <a id="direct-wa-link" href="https://wa.me/201021366094" target="_blank" rel="noopener noreferrer" class="bg-brand-slate hover:bg-brand-dark text-white font-extrabold px-5 py-3 rounded-2xl transition flex items-center gap-2">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                إرسال مباشرة على 01021366094
+              </a>
+            </div>
+          </form>
+
+          <div id="booking-preview" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-brand-slate">معاينة رسالة الواتساب</span>
+              <button id="copy-msg-btn" type="button" class="text-xs font-bold text-brand-pink hover:underline flex items-center gap-1">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                نسخ الرسالة
+              </button>
+            </div>
+            <p id="booking-msg-text" class="text-sm text-slate-700 whitespace-pre-line leading-relaxed"></p>
+            <a id="prepared-wa-link" href="https://wa.me/201021366094" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold px-4 py-2 rounded-xl transition">
+              فتح في واتساب وإرسال
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <aside class="md:col-span-5 brand-hero text-white rounded-3xl p-6 shadow-lg space-y-5">
+          <div class="flex items-center gap-3">
+            <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFiAWADASIAAhEBAxEB/8QAHQABAAIDAQEBAQAAAAAAAAAAAAYHBAUIAwIBCf/EAEYQAQAABQEDBA0KBQIHAAAAAAACAwQFBgcSExQBCCMzFSIkJjI0QkNSU1VyghEWISUxNkFUYpJEY3Oisic1RVFhZHGRwv/EABsBAQADAQEBAQAAAAAAAAAAAAACAwQFAQYH/8QAMREBAAEDAwMCAwcEAwAAAAAAAAIBAwQREjIFEyIUQgYhMxUjMUFRUmIkJWGBcXKh/9oADAMBAAIRAxEAPwCuQHaZwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACCHbWBjWkmX3u3y6uRSbuR/MZfN4x2nv2cyeWrl7yRTdu6+lS5dPJglwcn0Q+Cx3r0oy0olSO5ylK0DzD/ALZkQc3vLPzlK6tFHqprNHLcPNzyT2pQsiDm53j2pTOmx56q4aObYObhWecvjIg5uHrL5y/+nRPyHynqLhpFz7DzcKP25NYuRc3jdW6dMtlz5Z1X5HkujPkPkO/I0i/n5e7XWWa4TqCvl7ifB4bDXfzr7bT0+S0VXB56Dt1IOhbrujuV1AFiIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC4+arM79Z/uOrPwclc12LZz/4HWcX2Oblcl0eKpc9zy91GS/NbC6fknV3J107woeRrq2j1ktNJ2T7IU1VseHTpnp3hHzbu12uVXUb+fXTu191OooflVVloaIPpZm8vMbfHv5e4r6ftKmn9GJOleY5YLPj+pNwrJd17quPJ4osNGRRD9T8r5MTxvlq+Tk26ud2lPB/ziV5YsKzjKaTstesoqbdxHgU8HoxJxqfb8fu1VaaS9Vm4j4qHcwenEmkiXySpMEuD7IEtdsTRRfJW5hpjf6WXdrpy3exVGz0q8aWdLq6WXUQdXHsxwNRmWN2/KbVy2yv5Oj/6eFC2lspJdvt8mjkdXJghggRlLd/2e0c/c72HpbY58dFc72X3JbJjnV1Mf6cVUuQAtRAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWlzZJn+pUn3InXv4ONObrUS6fU+i6T0nZf4Oblcl0eL6AZ0lR6z43dILrRZpj0vf1dD10n04Sk1tsfC930dTIq/U7uLwlsxQtVNx6xzpu/n2ei3n9OFOE4+6KOiosXp7xqPqBS5TX0fC2q3eLe8vRjSJMqnlbEiXu4IPsh8GFko1rqUfr8fr8QqkoTneQfLabZ8Tmp0Vzt7tRxUlvtm86TtnOrqYv01MuQA0IgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMu1XCotlwk19J1lNs7DpjBddrHV2/d5D3LVwOXIIZkc3d/BAuTBNH5dXb4K+9TPD8yz3oxlHyRrejDkuSLWjB/aDHi1xwf8xMRaDSHE/VzXvK0nwv8my7LKn10W5m684ZyfjN5XhFr/if5epYkGl+F+y3tBpvh/ss+5PXRecznB41yfZR1LFi5xNj9mTW1gwHE/Y8p7wYbi/semPuf2vPXRRqPnG2vzdnmtdeOcPUcJ3BZ9iYnkGJ437DpnnW4fjdXSbjsXTGtv8Aaj9ofxcrZHfLhfrrHX3Oo38yNrVg6u4L82Kvi6TxSd/Yr50LdYyj4tUJxlHdEASegAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN9p7Jl1GYWyXM9fDtuuoIdj4PAgci6cxbGYW/+vC66gYsrlFz83lFiXu6Udmt/H18zYlq7m60Y3BV+L1LW85WqqOx9vkbzo1EPbNmMo7pJWceMo7pOxMayC15Db+Ltkz3/AEoG1c9c3KsrIMlnUnmNh0KpuQ2y2st6GyW2L8ji2Pg7eNVmYawW+03COgoKfithYeURTPm/W8P1m4i2HHlbF3XO3/6ltm3GXJdi2Yyl5OgMM1eo7zcIKCvo+C21pwROLqKKZ2Qpffh/ydiWKKZ2EouI9RDto3rcYy8TItxjxQbnBydvCvjc2umdeIe8SNzMvx+LRicQBoagAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG5weLvrt/8AXhdfyep/a47xKLvgt/8AXhdgU/b0kn4WPK5Rc/M9qM6l4jLyyycJ5+DwFFTdK8s4vccH8bqAU270ox2xU28iUI7YoDpPgcvFqTiKvx6d4f6E+BCUpSlukrlKUpbpPybDtyd36faRqczvR3sjcI6uy1Gxt+QuQe0rKPEpclHipvBNHZlvuEFfeqjb2NntFxyodiTu/Q7SB+hWspciVyU5bpINrbD3iVTl91PrLL28ErXLDZj8XQxeIA0NQAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJtU7hLrSz/Qjh23YWP11PcLJS1dPM9H/Fxol+FZ9eMY6Onmb+R6DPetylxZ8mzKfF1UKDj1yunsuU8JuuF8/J0zP2JMVMW46DHO8etWSfl6Z4zdZMs/lHYks9FcdHDmibq9lnrJTyj1azD84n2JPPSydODlybqhmntRiTdRswm/8AGD0snvpJLW19yqjp8f7CyKjuud/ZC5+e9XVVFXN4ifM25nlvBqt29sdrZZt7I7QBNaAAAAAAAAAAAAAAAAAAAAAAAQACxLbh9rqLfJn1Hl7LJjwm1p7JPo7fwxmStxlHT5qyFkRYHa/WTWJc8Jo6ekjny6j0jZJ5c+G8y1HdKNECCOEQfPgAAALIwS32+osm8n0/TvnUOho6eybyRTsnTeLvffWoUPe/+1d7X6PTHty6TujGn4K8tVrrLnN3dOyb3jtwtMnfz3til87DTY+j3+29crySou0rcbvYkIaeL5G3jYfpZTlr3P8AxHR70VHUVfi8vbKihrKfxinQcqli5t3Rj4vAfcFPM9W+I4dhNDtyjyiA9YKeoj6unQIW5T8YvIZdPa7hUeL05W22spOkqKcT9JejHdtrtYgApAAAAAAAAAAAAAAAAAACV137Qldd+0Ts8l1WqHYtVL7kLI/Fj2qLuCR7kLI/FoftOJ9GP/D0Ytzh27fO9yJkPKti2KSd7kQlkfTkqKyWuZdrrwm89JK5WAy/zjX4F95Z3xLH+zkV0pF8f0bo+LkWZTux1lqhE3T+X5usRvJcdqLJsLb5PpQ/VCH6vkkqbYrerdExbWLKcI6Soilixusu0reU/UJNT4DL/iKxs9Pvu/B/5iSL7OR7SPit6V0HFljxuzjrKrXWK009mlcPTsLPYe9+c3e9+n5GozWHbx+qe1h4uxnWI2sGcIx0joh2m8mXOuse8l+Ak2a0NH8350zh0d00/wB1j9xLc4+785GlPF8502zbl0mUpR8vmjulkPjXwprV0dPV9fL29hCdLOtqfhTWrrKek8bmbCVvi6nQO39nxlPj/kgoaOD+HloLqbRy6ebSzKeX76d0lTTV0reSJiJ6py+5KUrTxOuWLMsGUoNFgVr7IXDeVEvoIFlSqejkyujp0V0vk7FvnTEouFZT0NJv5/Vox4odAxbNjDjOX5vWCXTo7qRL7321sl2o7ntzKRr89h28fjSlxb+pdueDOUPnHRVYCl+RAAAAAAAAAAAAAAAAAAD6gi2Jr5BOHiuXHJm+stKj2S5dMt1w4Snp2wwKo4jH4HhkWJy7pcOM3mwu8tr9Ov1yrvT4SxZeXyRuPOrpH5uUxKvLrxUSt3vPfb2DT+X5y4MPJcXp7ZauLkVCGkuT5zIsdYjblO7LxoxtPJ3fAkWe3C6UO54Dq0MxKdw+QUv61vToN7yfLMlvY8W/oMLmVgytRlpLVpsMqKiotW8q+sanVCL6vkpbu/p9CWgmqFR0smR6BPxi6vWP6fpsoSlrLRtdNZn1J7jbX29UdmlbyolopppWS+LnUje5rZ5l2t8G46+ApXxUYGVel0uMrPzlSjJx+/Ud52+Hl+A/cyh28fqWDg9nrLTv+L+BnZb936pLWW3ybYXL0+myle5aIXppF9dpjmv3fnoTp5F3wJtnH3fnEeLj9Jnu6TP/AGjelkXddU99U+qpmDpfF9azmdqn1VMj7We3c/ssmXppM+qo5b51Nh+qpLy0si7kqpb11Ni+qpKXtboz3dF/0+dMp0vsfOlt3ldvmXa1cJTqnpKqsoZvc8xuZWYXiDziNK+O1y8H4gxY4fp78a/ol+GWOos2+3/lsnOIe9+e1+D36su1XOl1fwNlmcPe/VJe19BCdmXS5djjp+apQFL8vABEAAAAAAAAAAAAAAAAABOdL67rqT9idRzP5ikaSqmUk3eU73m3S4Tv4yaspPa+w6d8SRw8WMJR1lRcM2qp4eTpKiWjWcXC3zbJHTyKjpFdR1FR6x8PKz3IZvxTLIsyhGGkavqVMmSpu8TW351syt3V0/ooQIUrtcLD6lkYkt1qWmqfzc+l+Yo0MvdwmXO4cXP+BhhWu5PO6rlZkds5eL1pKiopJu/p/I8BJpWcXSCV1aKBSu1Ti5+Ri8JVol1JnVZve6JfuPi8ZlMuFvjpODRQT3ya69bzJW5QlPWNWXaq6ZbrhBVyG5uuXVFwt8dJw/ho2I6slnPyLVuUIS0jVmWS5VFsq9/IZN7vlRedjftUJIUy70bPa3eP6NlZL1WWnb4SY+rxfLhc5W7q5jViGp6292+1urt/RtcUtcu53XhKhm5lY6e0zYOEauyXCZbLhBV/vT2nyqz10rutONIydnptnDv4srU5Upc1/GrWaXyZm9qqj9jeZ7UcPj8f6/AI8isdJK7nmIJld87LVf8AI8h7xjtdrIysfp3T+zCdJSq0wCt8EAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+5UmZ6v3wfAAkACIAAAAAAAAAAAAAAAAAAAAAAAAAAAC7ubJjtjv0q7dlqOVVcPsvnVLItNI8fuFsstn3Fy9Pd+VAzuaVF0t6p/TkK51Lw3ILJcK2519v2KSOfF27LpuvS3LfahYt/RzS+336yTr9kVRuKGBK71pXheQ2SpqMPuHT0+1+pOt6MZbUNHOouLRDT6z5TyXOkvcvp6fabHU3AcHxDGqruzbuvkHdju2mijF1WTB8fqND52SzKfu7tu3Uq6awS11Fz5vXAUnWRl6e2MSjmVuY8Xvnzf7Ndj5vA+uWRqnp7j+IYVRTJkz62nbPaMuTT5RUaFRzOMpuxvoHc3R3I6KTX/oLa7fV6X3yrq6OVPj7ZpNHdMrXe8fjyXJajcUMC4bfb8Xt2mt2+a3ikciJXeuxl4xSpRyDNp5lRcJ0unl+l/kVdLUUnX082D+1efNlstrq+y13qKfiqun2tiB6ay5Jid5x+fSVdr4K8ydrY7TZWd7y27TRQIC9EAAAAAAAAAAAAAAAAAAAAAAAAAAABefNKmd8Fz/AKCLay51kF5utbYa+ZK4SnnxbDa81y5Uduyut4uolSJe4iQTVCZTzs1ucyRM25e/iZoQ+8luS18V56axU+Y6NTsaoKzcVzM0sw6fpnabnd77cPl7SLtHNVkvF0tNXv7ZWTaWYz77mGSXyVu7ndKme8lZ5ftNV083C6cdmuRxwfxG0p3U2oqKjNbnxfronnhWXXTELhOq7T4cbVXi4VF2uE+vq+vnbSdu3t3FasR2BoBVSKTSqlnz5nRuP0ypNSL5SYf81pG64T+4vW98dpSu1YnOKxG8VFV85Zdw4q2tpgk6XXc3q4UlRM6TtlK1GZZBUY/2Fn3DuRppVdUU8rcS6ybuPQ8lHs+018l/aNZFj97wSpwu9VnC+EndJjtsxPTC52+2VfFcm7i+lyDBMmQdJ/ezpV8vEqVHSS7hU7v4tmN5XG/karG5v8nII8rqpllrJUHhbcH6Vra5WS312n8653ajpaW4ynMNivFws1w4u2Vm4mNtlWbZJkknh7tcJsch7Kz5bilUbAbEQBAAAAAAAAAAAAAAAAAAAAAAAAAAAfUqLY85/wDL5jiAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//Z" alt="Coding For kids" class="w-16 h-16 rounded-2xl object-cover border border-white/25" />
+            <div>
+              <div class="font-black text-xl"><span class="text-brand-pink">Coding</span> For kids</div>
+              <div class="text-xs text-brand-mint font-semibold">خطوتهم الأولى لعالم التكنولوجيا</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+              <span>Scratch (سكراتش)</span>
+              <strong class="text-brand-mint">1200 جنيه</strong>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+              <span>Python Basics (بايثون)</span>
+              <strong class="text-brand-mint">1600 جنيه</strong>
+            </div>
+            <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between">
+              <span>Computer Basics (كمبيوتر وأوفيس)</span>
+              <strong class="text-brand-mint">900 جنيه</strong>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/15 text-center space-y-2">
+            <div class="text-xs text-white/80">للحجز والاستفسار عبر واتساب</div>
+            <div class="text-2xl font-black tracking-wider text-brand-mint" dir="ltr">01021366094</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-brand-dark text-white text-sm font-bold px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50"></div>
+
+  <!-- Footer -->
+  <footer class="bg-brand-dark text-white/80 text-center py-5 px-4 mt-8 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="font-bold"><span class="text-brand-pink">Coding</span> <span class="text-white">For kids</span> — نموذج منصة تعليمية تفاعلية</div>
+      <div dir="ltr" class="font-bold text-brand-mint">WhatsApp: 01021366094</div>
+    </div>
+  </footer>
+
+  <script>
+    const COURSES = [
+      {
+        id: 'scratch',
+        title: 'Scratch',
+        arabicTitle: 'سكراتش للأطفال',
+        age: '7 – 11 سنة',
+        price: 1200,
+        badge: 'الأكثر طلباً',
+        accent: 'bg-brand-mint text-brand-dark',
+        border: 'border-emerald-200',
+        emoji: '🧩',
+        summary: 'تعلّم البرمجة بالبلوكات الملونة لتصميم ألعاب وقصص تفاعلية ممتعة بدون تعقيد.',
+        lessons: [
+          {
+            id: 'sc-1',
+            title: '1. تحريك الشخصية الأولى (Motion)',
+            duration: '15 دقيقة',
+            body: 'في Scratch بنستخدم بلوكات جاهزة زي المكعبات. عشان نخلي القطة تمشي للأمام، بنسحب بلوك "تحرك 10 خطوات" ونحطه تحت "عند النقر على العلم الأخضر".',
+            snippet: 'عند النقر على 🏁\n  تحرك 10 خطوات\n  انتظر 0.2 ثانية\n  غيّر المظهر التالي',
+            tip: 'جرّب تضيف "تكرار 10 مرات" عشان القطة تمشي مسافة أطول!'
+          },
+          {
+            id: 'sc-2',
+            title: '2. التكرار والحركات المستمرة (Loops)',
+            duration: '20 دقيقة',
+            body: 'بدل ما نكتب نفس الأمر كذا مرة، بنستخدم حلقة "كرر باستمرار" (Forever) أو "كرر 10 مرات". ده بيخلي الكود قصير ومنظم جداً.',
+            snippet: 'عند النقر على 🏁\n  كرر باستمرار:\n    تحرك 5 خطوات\n    ارتد إذا كنت عند الحافة',
+            tip: 'المبرمج الشاطر دايماً بيدوّر على أذكى وأقصر طريقة لحل المشكلة.'
+          },
+          {
+            id: 'sc-3',
+            title: '3. عمل لعبة جمع النجوم (Score)',
+            duration: '25 دقيقة',
+            body: 'عشان نعمل لعبة حقيقية، بنضيف متغير اسمه "النقاط" (Score). كل ما القطة تلمس النجمة، النقاط تزيد بـ 1 ويطلع صوت لطيف!',
+            snippet: 'إذا لمست النجمة؟\n  غيّر [النقاط] بمقدار 1\n  شغّل الصوت (Pop)\n  اذهب إلى موقع عشوائي',
+            tip: 'كل لعبة بتحبها بدأت بفكرة بسيطة زي دي.'
+          }
+        ],
+        quiz: [
+          {
+            q: 'أي بلوك بنستخدمه عشان نكرر حركة معينة من غير ما نعيد الأوامر؟',
+            options: ['كرر (Repeat / Forever)', 'غيّر الخلفية', 'إيقاف الكل', 'اختفاء'],
+            answer: 0
+          },
+          {
+            q: 'لو عايزين نعدّ عدد النجوم اللي جمعها اللاعب في اللعبة، بنستخدم إيه؟',
+            options: ['مظهر جديد', 'متغير (Variable)', 'مؤقت الصوت', 'لون القلم'],
+            answer: 1
+          },
+          {
+            q: 'إيه الزر اللي عادةً بيشغّل البرنامج في Scratch؟',
+            options: ['العلم الأخضر', 'مربع الحذف', 'علامة الاستفهام', 'المقص'],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: 'python',
+        title: 'Python Basics',
+        arabicTitle: 'أساسيات بايثون',
+        age: '10 – 15 سنة',
+        price: 1600,
+        badge: 'خطوة المستقبل',
+        accent: 'bg-sky-100 text-sky-900',
+        border: 'border-sky-200',
+        emoji: '🐍',
+        summary: 'الانتقال السلس للبرمجة النصية بلغة Python السهلة لعمل برامج وحسابات وألعاب بسيطة.',
+        lessons: [
+          {
+            id: 'py-1',
+            title: '1. أول أمر طباعة (print)',
+            duration: '15 دقيقة',
+            body: 'في بايثون، عشان الكمبيوتر يعرض رسالة على الشاشة بنستخدم الأمر print ونكتب الجملة جوه علامات تنصيص.',
+            snippet: 'print("أهلاً بيك في Coding For kids!")\nprint(5 + 3)',
+            tip: 'خد بالك دايماً تقفل القوس وعلامة التنصيص.'
+          },
+          {
+            id: 'py-2',
+            title: '2. المتغيرات وسؤال المستخدم (input)',
+            duration: '20 دقيقة',
+            body: 'المتغير عامل زي صندوق بنخزّن فيه معلومة زي اسم اللاعب أو عمره، وبنستخدم input عشان ناخد الإجابة من الشخص.',
+            snippet: 'name = input("اسمك إيه؟ ")\nprint("أهلاً يا " + name)',
+            tip: 'اختار أسماء واضحة للمتغيرات زي age أو score.'
+          },
+          {
+            id: 'py-3',
+            title: '3. اتخاذ القرارات (if / else)',
+            duration: '25 دقيقة',
+            body: 'الكمبيوتر يقدر يفكر ويقرر باستخدام جملة الشرط if. مثلاً لو درجة الطالب أكبر من أو تساوي 50 نطبع له "مبروك".',
+            snippet: 'score = 80\nif score >= 50:\n    print("مبروك! نجحت ⭐")\nelse:\n    print("جرّب تاني يا بطل")',
+            tip: 'المسافات البادئة (Indentation) مهمة جداً في بايثون.'
+          }
+        ],
+        quiz: [
+          {
+            q: 'إيه الأمر المستخدم لطباعة نص على الشاشة في بايثون؟',
+            options: ['show()', 'print()', 'write()', 'echo()'],
+            answer: 1
+          },
+          {
+            q: 'أي كلمة بنستخدمها في بايثون عشان نسأل عن شرط معين؟',
+            options: ['if', 'play', 'ask', 'move'],
+            answer: 0
+          },
+          {
+            q: 'ناتج الكود print(4 + 6) هيكون إيه؟',
+            options: ['46', '10', '4 + 6', 'خطأ'],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: 'office',
+        title: 'Computer Basics',
+        arabicTitle: 'أساسيات الكمبيوتر والأوفيس',
+        age: '7 – 14 سنة',
+        price: 900,
+        badge: 'تأسيس أساسي',
+        accent: 'bg-pink-100 text-pink-900',
+        border: 'border-pink-200',
+        emoji: '💻',
+        summary: 'إتقان استخدام الكمبيوتر والملفات مع برامج Word وPowerPoint وExcel للمدرسة والمشاريع.',
+        lessons: [
+          {
+            id: 'of-1',
+            title: '1. تنسيق الأبحاث في Word',
+            duration: '15 دقيقة',
+            body: 'هنتعلم إزاي نكتب بخط مرتب، ونغيّر حجم ولون العنوان، ونضيف صور وجداول عشان أي بحث مدرسي يطلع بشكل احترافي.',
+            snippet: 'Ctrl + B  →  خط عريض (Bold)\nCtrl + S  →  حفظ الملف\nCtrl + Z  →  تراجع عن آخر خطوة',
+            tip: 'احفظ ملفك دايماً كل شوية بـ Ctrl + S!'
+          },
+          {
+            id: 'of-2',
+            title: '2. تصميم عروض جذابة في PowerPoint',
+            duration: '20 دقيقة',
+            body: 'بدل الشرايح المليانة كلام كتير، بنخلي كل شريحة فيها فكرة واحدة واضحة وصورة معبرة وانتقالات ناعمة.',
+            snippet: 'القاعدة الذهبية للعروض:\n• عنوان واضح\n• 3 نقاط مختصرة فقط\n• صورة أو رسمة تشرح الفكرة',
+            tip: 'استخدم ألوان متناسقة عشان العرض يبقى مريح للعين.'
+          },
+          {
+            id: 'of-3',
+            title: '3. الجداول والعمليات البسيطة في Excel',
+            duration: '20 دقيقة',
+            body: 'الإكسل بيساعدنا ننظم المصروف أو جدول المذاكرة أو درجات المواد، ويجمع الأرقام تلقائياً في ثانية.',
+            snippet: '=SUM(B2:B6)  →  جمع الأرقام\n=AVERAGE(B2:B6)  →  حساب المتوسط',
+            tip: 'أي معادلة في Excel لازم تبدأ بعلامة يساوي (=).'
+          }
+        ],
+        quiz: [
+          {
+            q: 'أي برنامج هو الأنسب لعمل عرض تقديمي (شرايح) للمدرسة؟',
+            options: ['PowerPoint', 'Excel', 'الرسام', 'الآلة الحاسبة'],
+            answer: 0
+          },
+          {
+            q: 'أي اختصار في الكيبورد بنستخدمه لحفظ الملف بسرعة؟',
+            options: ['Ctrl + X', 'Ctrl + S', 'Ctrl + P', 'Ctrl + A'],
+            answer: 1
+          },
+          {
+            q: 'أي علامة لازم تبدأ بيها أي معادلة في Excel؟',
+            options: ['+', '#', '=', '*'],
+            answer: 2
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'cfk_platform_state_v1';
+    let state = {
+      activeTab: 'home',
+      activeLessonCourse: 'scratch',
+      activeLessonId: 'sc-1',
+      activeQuizCourse: 'scratch',
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      completedLessons: [],
+      bonusStars: 0
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && Array.isArray(saved.completedLessons)) {
+        state.completedLessons = saved.completedLessons;
+        state.bonusStars = Number(saved.bonusStars) || 0;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completedLessons: state.completedLessons,
+          bonusStars: state.bonusStars
+        }));
+      } catch (e) {}
+    }
+
+    function totalStars() {
+      return state.completedLessons.length * 10 + state.bonusStars;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'pointer-events-none');
+      t.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'pointer-events-none');
+        t.classList.remove('opacity-100');
+      }, 2400);
+    }
+
+    function updateStatsUI() {
+      const totalLessons = COURSES.reduce((s, c) => s + c.lessons.length, 0);
+      const done = state.completedLessons.length;
+      const pct = Math.round((done / totalLessons) * 100);
+      const stars = totalStars();
+
+      document.getElementById('stars-count').textContent = stars;
+      document.getElementById('home-stars').textContent = stars;
+      document.getElementById('home-progress-pct').textContent = pct + '%';
+      document.getElementById('overall-progress-label').textContent = `${done} / ${totalLessons} دروس`;
+      document.getElementById('overall-progress-bar').style.width = pct + '%';
+
+      const cert = document.getElementById('cert-banner');
+      if (done === totalLessons) cert.classList.remove('hidden');
+      else cert.classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['home', 'lessons', 'quiz', 'book'].forEach(id => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.classList.toggle('hidden', id !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('active', isActive);
+        if (!isActive) btn.classList.add('text-white/90');
+        else btn.classList.remove('text-white/90');
+      });
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'lessons') renderLessons();
+      if (tab === 'quiz') renderQuiz();
+    }
+
+    function renderHomeCourses() {
+      const grid = document.getElementById('courses-grid');
+      grid.innerHTML = COURSES.map(c => `
+        <article class="bg-white rounded-3xl p-6 shadow-sm border ${c.border} hover:shadow-md transition flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-4xl">${c.emoji}</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full ${c.accent}">${c.badge}</span>
+            </div>
+            <div>
+              <h3 class="text-xl font-black text-brand-dark">${c.title}</h3>
+              <div class="text-xs font-bold text-slate-500">${c.arabicTitle} • ${c.age}</div>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">${c.summary}</p>
+          </div>
+          <div class="space-y-3 pt-3 border-t border-slate-100">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs font-bold text-slate-500">سعر الكورس</span>
+              <span class="text-2xl font-black text-brand-pink">${c.price} <span class="text-sm text-brand-dark">جنيه</span></span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-open-lesson="${c.id}" class="bg-slate-100 hover:bg-slate-200 text-brand-dark text-xs font-extrabold py-2.5 rounded-xl transition">جرّب الدروس</button>
+              <button type="button" data-book-course="${c.id}" class="bg-brand-slate hover:bg-brand-dark text-white text-xs font-extrabold py-2.5 rounded-xl transition">احجز الكورس</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-open-lesson]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeLessonCourse = btn.dataset.openLesson;
+          const course = COURSES.find(x => x.id === state.activeLessonCourse);
+          state.activeLessonId = course.lessons[0].id;
+          switchTab('lessons');
+        });
+      });
+
+      grid.querySelectorAll('[data-book-course]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('book-course').value = btn.dataset.bookCourse;
+          switchTab('book');
+        });
+      });
+    }
+
+    function renderLessons() {
+      const pills = document.getElementById('lesson-course-pills');
+      pills.innerHTML = COURSES.map(c => `
+        <button type="button" data-lc="${c.id}" class="course-pill ${state.activeLessonCourse === c.id ? 'active' : 'bg-white text-brand-dark border-slate-200'} border px-4 py-2 rounded-2xl text-sm font-extrabold transition flex items-center gap-2">
+          <span>${c.emoji}</span>
+          <span>${c.title}</span>
+        </button>
+      `).join('');
+      pills.querySelectorAll('[data-lc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeLessonCourse = btn.dataset.lc;
+          const c = COURSES.find(x => x.id === state.activeLessonCourse);
+          state.activeLessonId = c.lessons[0].id;
+          renderLessons();
+        });
+      });
+
+      const course = COURSES.find(c => c.id === state.activeLessonCourse) || COURSES[0];
+      const list = document.getElementById('lesson-list');
+      list.innerHTML = course.lessons.map(l => {
+        const done = state.completedLessons.includes(l.id);
+        const active = state.activeLessonId === l.id;
+        return `
+          <button type="button" data-lid="${l.id}" class="w-full text-right rounded-2xl p-4 border transition flex items-center justify-between gap-3 ${active ? 'bg-brand-dark text-white border-brand-dark shadow' : 'bg-white text-brand-dark border-slate-200 hover:border-brand-pink'}">
+            <div>
+              <div class="font-extrabold text-sm">${l.title}</div>
+              <div class="text-xs ${active ? 'text-brand-mint' : 'text-slate-500'} mt-0.5">⏱ ${l.duration} • +10 نجوم</div>
+            </div>
+            <span class="text-xl">${done ? '✅' : '⭕'}</span>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-lid]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeLessonId = btn.dataset.lid;
+          renderLessons();
+        });
+      });
+
+      const lesson = course.lessons.find(l => l.id === state.activeLessonId) || course.lessons[0];
+      const isDone = state.completedLessons.includes(lesson.id);
+      const detail = document.getElementById('lesson-detail');
+      detail.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold px-3 py-1 rounded-full ${course.accent}">${course.emoji} ${course.title}</span>
+          <span class="text-xs font-bold text-slate-500">⏱ ${lesson.duration}</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-black text-brand-dark">${lesson.title}</h3>
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed">${lesson.body}</p>
+        <div class="bg-[#23273d] text-brand-mint rounded-2xl p-4 font-mono text-sm leading-relaxed overflow-x-auto whitespace-pre" dir="ltr">${lesson.snippet}</div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-sm text-amber-900">
+          <strong>💡 نصيحة سريعة:</strong> ${lesson.tip}
+        </div>
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button id="toggle-lesson-done" type="button" class="${isDone ? 'bg-emerald-600 text-white' : 'bg-brand-pink hover:bg-brand-pinkHover text-white'} font-extrabold px-6 py-3 rounded-2xl shadow transition">
+            ${isDone ? 'تم إكمال الدرس ✅' : 'علّم الدرس كمكتمل (+10 نجوم ⭐)'}
+          </button>
+          <button id="go-track-quiz" type="button" class="bg-slate-100 hover:bg-slate-200 text-brand-dark font-extrabold px-5 py-3 rounded-2xl transition">
+            اختبر نفسك في ${course.title}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('toggle-lesson-done').addEventListener('click', () => {
+        if (!state.completedLessons.includes(lesson.id)) {
+          state.completedLessons.push(lesson.id);
+          saveState();
+          updateStatsUI();
+          showToast('برافو! كسبت 10 نجوم جديدة ⭐');
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+          }
+        } else {
+          state.completedLessons = state.completedLessons.filter(id => id !== lesson.id);
+          saveState();
+          updateStatsUI();
+        }
+        renderLessons();
+      });
+
+      document.getElementById('go-track-quiz').addEventListener('click', () => {
+        state.activeQuizCourse = course.id;
+        state.quizIndex = 0;
+        state.quizScore = 0;
+        state.quizAnswered = false;
+        switchTab('quiz');
+      });
+    }
+
+    function renderQuiz() {
+      const pills = document.getElementById('quiz-course-pills');
+      pills.innerHTML = COURSES.map(c => `
+        <button type="button" data-qc="${c.id}" class="course-pill ${state.activeQuizCourse === c.id ? 'active' : 'bg-slate-100 text-brand-dark border-slate-200'} border px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition">
+          ${c.emoji} ${c.title}
+        </button>
+      `).join('');
+      pills.querySelectorAll('[data-qc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeQuizCourse = btn.dataset.qc;
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          state.quizAnswered = false;
+          renderQuiz();
+        });
+      });
+
+      const course = COURSES.find(c => c.id === state.activeQuizCourse) || COURSES[0];
+      const card = document.getElementById('quiz-card');
+
+      if (state.quizIndex >= course.quiz.length) {
+        const earned = state.quizScore * 5;
+        card.innerHTML = `
+          <div class="text-center space-y-4 py-4">
+            <div class="text-5xl">${state.quizScore === course.quiz.length ? '🏆' : '🎉'}</div>
+            <h3 class="text-2xl font-black text-brand-dark">النتيجة: ${state.quizScore} من ${course.quiz.length}</h3>
+            <p class="text-sm text-slate-600">ممتاز! جمّعت <strong class="text-brand-pink">${earned} نجوم إضافية</strong> في اختبار ${course.title}.</p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button id="retry-quiz-btn" type="button" class="bg-brand-slate hover:bg-brand-dark text-white font-extrabold px-5 py-2.5 rounded-2xl">إعادة الاختبار</button>
+              <button type="button" data-goto-book="1" class="bg-brand-pink hover:bg-brand-pinkHover text-white font-extrabold px-5 py-2.5 rounded-2xl">احجز الكورس الكامل</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('retry-quiz-btn').addEventListener('click', () => {
+          state.quizIndex = 0;
+          state.quizScore = 0;
+          state.quizAnswered = false;
+          renderQuiz();
+        });
+        card.querySelector('[data-goto-book]').addEventListener('click', () => {
+          document.getElementById('book-course').value = course.id;
+          switchTab('book');
+        });
+        return;
+      }
+
+      const item = course.quiz[state.quizIndex];
+      card.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+          <span>سؤال ${state.quizIndex + 1} من ${course.quiz.length}</span>
+          <span class="text-brand-pink font-extrabold">النقاط الحالية: ${state.quizScore}</span>
+        </div>
+        <h3 class="text-lg md:text-xl font-black text-brand-dark leading-relaxed">${item.q}</h3>
+        <div id="quiz-options" class="grid sm:grid-cols-2 gap-3">
+          ${item.options.map((opt, idx) => `
+            <button type="button" data-opt="${idx}" class="quiz-opt text-right border-2 border-slate-200 hover:border-brand-pink rounded-2xl p-4 font-bold text-sm text-brand-dark transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold"></div>
+        <div class="flex justify-end">
+          <button id="next-quiz-btn" type="button" class="hidden bg-brand-dark hover:bg-brand-slate text-white font-extrabold px-6 py-2.5 rounded-2xl transition">السؤال التالي</button>
+        </div>
+      `;
+
+      state.quizAnswered = false;
+      card.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          const picked = Number(btn.dataset.opt);
+          const fb = document.getElementById('quiz-feedback');
+          const allBtns = card.querySelectorAll('.quiz-opt');
+
+          allBtns.forEach((b, i) => {
+            b.disabled = true;
+            if (i === item.answer) {
+              b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+            } else if (i === picked) {
+              b.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+            }
+          });
+
+          if (picked === item.answer) {
+            state.quizScore++;
+            state.bonusStars += 5;
+            saveState();
+            updateStatsUI();
+            fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
+            fb.textContent = 'إجابة صحيحة! برافو عليك (+5 نجوم ⭐)';
+            if (typeof confetti === 'function') {
+              confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
+            }
+          } else {
+            fb.className = 'rounded-2xl p-3.5 text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200';
+            fb.textContent = `إجابة غير صحيحة — الإجابة الصح هي: ${item.options[item.answer]}`;
+          }
+
+          document.getElementById('next-quiz-btn').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('next-quiz-btn').addEventListener('click', () => {
+        state.quizIndex++;
+        renderQuiz();
+      });
+    }
+
+    // Event Wiring
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('[data-goto]').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+    });
+    document.getElementById('nav-logo-btn').addEventListener('click', () => switchTab('home'));
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Booking Form
+    document.getElementById('booking-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('child-name').value.trim();
+      const age = document.getElementById('child-age').value.trim();
+      const courseId = document.getElementById('book-course').value;
+      const mode = document.getElementById('book-mode').value;
+      const note = document.getElementById('parent-note').value.trim();
+      const course = COURSES.find(c => c.id === courseId) || COURSES[0];
+
+      const msg = [
+        'السلام عليكم، أرغب في حجز كورس في أكاديمية Coding For kids:',
+        `• اسم الطفل: ${name}`,
+        `• العمر: ${age} سنوات`,
+        `• الكورس: ${course.title} (${course.price} جنيه)`,
+        `• نظام الدراسة: ${mode}`,
+        note ? `• ملاحظات: ${note}` : ''
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('booking-msg-text').textContent = msg;
+      const waUrl = `https://wa.me/201021366094?text=${encodeURIComponent(msg)}`;
+      document.getElementById('prepared-wa-link').href = waUrl;
+      document.getElementById('direct-wa-link').href = waUrl;
+      document.getElementById('booking-preview').classList.remove('hidden');
+      showToast('تم تجهيز رسالة الحجز بنجاح ✅');
+    });
+
+    document.getElementById('copy-msg-btn').addEventListener('click', () => {
+      const text = document.getElementById('booking-msg-text').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ الرسالة!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ الرسالة!'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Init
+    renderHomeCourses();
+    updateStatsUI();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
