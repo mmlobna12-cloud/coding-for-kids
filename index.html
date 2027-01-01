@@ -909,5 +909,17 @@
       window.lucide.createIcons();
     }
   </script>
+
+  <!-- Registration CTA: every booking button opens the Google Form (not WhatsApp) -->
+  <script>
+    const REG_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScpogRBuhG1Fb_WPduqBi1GwDOitMs-XfeMNSkEBknOavp7wQ/viewform';
+    document.addEventListener('click', function (e) {
+      const trigger = e.target.closest('[data-goto="book"], [data-goto-book], [data-book-course], [data-tab="book"]');
+      if (!trigger) return;
+      e.preventDefault();
+      e.stopPropagation();
+      window.open(REG_FORM_URL, '_blank', 'noopener');
+    }, true);
+  </script>
 </body>
 </html>
